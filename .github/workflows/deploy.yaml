@@ -1,0 +1,28 @@
+name: Deploy to Amazon Linux EC2
+
+on:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Deploy via SSH to EC2
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.IN_IP }}
+          username: ec2-user
+          key: ${{ secrets.IN_KEY }}
+          script: |
+            sudo -i
+            cd /root/demo-github
+            git pull
+            docker compose down
+            docker compose up -d --build
