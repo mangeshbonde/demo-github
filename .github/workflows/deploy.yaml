@@ -11,9 +11,6 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
       - name: Deploy via SSH to EC2
         uses: appleboy/ssh-action@v1.2.0
         with:
@@ -21,8 +18,6 @@ jobs:
           username: ec2-user
           key: ${{ secrets.IN_KEY }}
           script: |
-            sudo -i
-            cd /root/demo-github
+            cd /home/ec2-user/demo-github
             git pull
-            docker compose down
             docker compose up -d --build
